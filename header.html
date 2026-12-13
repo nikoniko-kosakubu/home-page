@@ -1,0 +1,290 @@
+<style>
+  .nikoniko-header {
+    background-color: #ffffff;
+    border-bottom: 3px solid #ff7b00;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  }
+
+  .nikoniko-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nikoniko-logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .nikoniko-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+  }
+
+  .nikoniko-nav-area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .nikoniko-sns-list {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nikoniko-sns-list a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .nikoniko-sns-list a:hover {
+    opacity: 0.75;
+    transform: translateY(-1px);
+  }
+
+  .nikoniko-sns-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .nikoniko-note-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: #fff3e6;
+    color: #e66a00;
+    border: 1px solid #ff7b00;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .nikoniko-note-btn img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+
+  .nikoniko-main-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nikoniko-main-nav a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 4px;
+    position: relative;
+    transition: color 0.2s;
+  }
+
+  .nikoniko-main-nav a:hover {
+    color: #ff7b00;
+  }
+
+  .nikoniko-main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: #ff7b00;
+    transition: width 0.25s;
+  }
+
+  .nikoniko-main-nav a:hover::after {
+    width: 100%;
+  }
+
+  .nikoniko-main-nav .nav-cta a {
+    background-color: #ff7b00;
+    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: 20px;
+  }
+
+  .nikoniko-main-nav .nav-cta a:hover {
+    background-color: #e06b00;
+    color: #ffffff;
+  }
+
+  .nikoniko-main-nav .nav-cta a::after {
+    display: none;
+  }
+
+  .nikoniko-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .nikoniko-hamburger span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: #ff7b00;
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  @media (max-width: 1024px) {
+    .nikoniko-logo img {
+      height: 40px;
+    }
+
+    .nikoniko-hamburger {
+      display: flex;
+    }
+
+    .nikoniko-nav-area {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: #ffffff;
+      border-bottom: 3px solid #ff7b00;
+      padding: 20px;
+      box-sizing: border-box;
+      align-items: stretch;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .nikoniko-nav-area.is-open {
+      display: flex;
+    }
+
+    .nikoniko-main-nav {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      order: 1;
+    }
+
+    .nikoniko-main-nav li {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .nikoniko-main-nav a {
+      display: block;
+      padding: 12px 8px;
+      font-size: 15px;
+    }
+
+    .nikoniko-main-nav .nav-cta {
+      border-bottom: none;
+      margin-top: 12px;
+    }
+
+    .nikoniko-main-nav .nav-cta a {
+      text-align: center;
+      padding: 12px;
+    }
+
+    .nikoniko-sns-list {
+      order: 2;
+      justify-content: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px dashed #ffd1a3;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .nikoniko-sns-icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    .nikoniko-note-btn {
+      padding: 6px 16px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<header class="nikoniko-header">
+  <div class="nikoniko-header-inner">
+    <div class="nikoniko-logo">
+      <a href="https://nikoniko-kosakubu.com/">
+        <img src="https://nikoniko-kosakubu.com/file/common/title.png" alt="学生ボランティア団体 にこにこ工作部">
+      </a>
+    </div>
+
+    <button class="nikoniko-hamburger" id="nikonikoMenuBtn" aria-label="メニューを開く">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nikoniko-nav-area" id="nikonikoNavArea">
+      <ul class="nikoniko-sns-list">
+        <li>
+          <a href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer" class="nikoniko-note-btn">
+            <img src="https://nikoniko-kosakubu.com/file/sns/note.png" alt="note">
+            <span>スタッフブログ</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/nikoniko_kosakubu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="https://nikoniko-kosakubu.com/file/sns/instagram.png" alt="Instagram" class="nikoniko-sns-icon">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/nikoniko_kosaku" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="https://nikoniko-kosakubu.com/file/sns/x.png" alt="X" class="nikoniko-sns-icon">
+          </a>
+        </li>
+        <li>
+          <a href="https://line.me/R/ti/p/@784ixvgz?oat_content=url&ts=12032122" target="_blank" rel="noopener noreferrer" aria-label="公式LINE">
+            <img src="https://nikoniko-kosakubu.com/file/sns/line.png" alt="公式LINE" class="nikoniko-sns-icon">
+          </a>
+        </li>
+      </ul>
+
+      <nav>
+        <ul class="nikoniko-main-nav">
+          <li><a href="https://nikoniko-kosakubu.com/about/">にこにこ工作部とは？</a></li>
+          <li><a href="https://nikoniko-kosakubu.com/news/">ニュース</a></li>
+          <li><a href="https://nikoniko-kosakubu.com/topics/">トピックス</a></li>
+          <li><a href="https://nikoniko-kosakubu.com/area/">活動地区</a></li>
+          <li><a href="https://nikoniko-kosakubu.com/donate/">寄付</a></li>
+          <li><a href="https://nikoniko-kosakubu.com/sponsor/">協賛</a></li>
+          <li><a href="https://nikoniko-kosakubu.com/contact/">お問い合わせ</a></li>
+          <li class="nav-cta"><a href="https://nikoniko-kosakubu.com/join/">ボランティア募集</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
