@@ -1,11 +1,7 @@
 <style>
   .nikoniko-header {
     background-color: #ffffff;
-    border-bottom: 3px solid #ff7b00;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-bottom: 2px solid #e06500;
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
   }
 
@@ -25,7 +21,7 @@
   }
 
   .nikoniko-logo img {
-    height: 48px;
+    height: 46px;
     width: auto;
     display: block;
   }
@@ -69,10 +65,10 @@
   .nikoniko-note-btn {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    background-color: #fff3e6;
-    color: #e66a00;
-    border: 1px solid #ff7b00;
+    gap: 6px;
+    background-color: #ffffff;
+    color: #e06500;
+    border: 1px solid #e06500;
     border-radius: 20px;
     padding: 3px 12px;
     font-size: 12px;
@@ -96,7 +92,7 @@
 
   .nikoniko-main-nav a {
     text-decoration: none;
-    color: #333333;
+    color: #22252a;
     font-size: 14px;
     font-weight: bold;
     padding: 6px 4px;
@@ -106,7 +102,7 @@
 
   .nikoniko-main-nav a:hover,
   .nikoniko-main-nav a.is-active {
-    color: #ff7b00;
+    color: #e06500;
   }
 
   .nikoniko-main-nav a::after {
@@ -116,8 +112,8 @@
     bottom: 0;
     width: 0;
     height: 2px;
-    background-color: #ff7b00;
-    transition: width 0.25s;
+    background-color: #e06500;
+    transition: width 0.25s ease;
   }
 
   .nikoniko-main-nav a:hover::after,
@@ -125,41 +121,27 @@
     width: 100%;
   }
 
-  .nikoniko-main-nav .nav-cta a {
-    background-color: #ff7b00;
+  .nikoniko-main-nav .nav-cta a,
+  .nikoniko-main-nav .nav-cta a.is-active {
+    background-color: #e06500;
     color: #ffffff;
     padding: 7px 14px;
     border-radius: 20px;
   }
 
   .nikoniko-main-nav .nav-cta a:hover,
-  .nikoniko-main-nav .nav-cta a.is-active {
-    background-color: #cc5e00;
+  .nikoniko-main-nav .nav-cta a.is-active:hover {
+    background-color: #c25600;
     color: #ffffff;
-    box-shadow: 0 0 0 2px #ffd1a3;
   }
 
-  .nikoniko-main-nav .nav-cta a::after {
+  .nikoniko-main-nav .nav-cta a::after,
+  .nikoniko-main-nav .nav-cta a.is-active::after {
     display: none;
   }
 
   .nikoniko-hamburger {
     display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .nikoniko-hamburger span {
-    display: block;
-    width: 26px;
-    height: 3px;
-    background-color: #ff7b00;
-    border-radius: 2px;
-    transition: 0.3s;
   }
 
   @media (max-width: 1024px) {
@@ -169,24 +151,71 @@
 
     .nikoniko-hamburger {
       display: flex;
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 1200;
+      width: 44px;
+      height: 44px;
+      background-color: #ffffff;
+      border: 1px solid #e4dfd9;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      padding: 0;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nikoniko-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      background-color: #e06500;
+      border-radius: 2px;
+      transform-origin: center;
+      transition: transform 0.28s ease, opacity 0.2s ease;
+    }
+
+    .nikoniko-hamburger.is-open span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .nikoniko-hamburger.is-open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nikoniko-hamburger.is-open span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
     }
 
     .nikoniko-nav-area {
-      display: none;
-      position: absolute;
-      top: 100%;
+      display: flex;
+      position: fixed;
+      top: 0;
       left: 0;
       width: 100%;
+      z-index: 1100;
       background-color: #ffffff;
-      border-bottom: 3px solid #ff7b00;
-      padding: 20px;
+      border-bottom: 2px solid #e06500;
+      padding: 68px 20px 24px;
       box-sizing: border-box;
       align-items: stretch;
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      transform: translateY(-16px);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.26s ease, visibility 0.26s ease;
     }
 
     .nikoniko-nav-area.is-open {
-      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .nikoniko-main-nav {
@@ -197,12 +226,12 @@
     }
 
     .nikoniko-main-nav li {
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid #f0ece6;
     }
 
     .nikoniko-main-nav a {
       display: block;
-      padding: 12px 8px;
+      padding: 12px 6px;
       font-size: 15px;
     }
 
@@ -223,26 +252,26 @@
     .nikoniko-sns-list {
       order: 2;
       justify-content: center;
-      margin-top: 20px;
+      margin-top: 18px;
       padding-top: 16px;
-      border-top: 2px dashed #ffd1a3;
+      border-top: 1px solid #e4dfd9;
       flex-wrap: wrap;
       gap: 14px;
     }
 
     .nikoniko-sns-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
     }
 
     .nikoniko-note-btn {
-      padding: 6px 16px;
-      font-size: 14px;
+      padding: 6px 14px;
+      font-size: 13px;
     }
   }
 </style>
 
-<header class="nikoniko-header">
+<header class="nikoniko-header" id="nikonikoTopHeader">
   <div class="nikoniko-header-inner">
     <div class="nikoniko-logo">
       <a href="https://nikoniko-kosakubu.com/">
@@ -250,7 +279,7 @@
       </a>
     </div>
 
-    <button class="nikoniko-hamburger" id="nikonikoMenuBtn" aria-label="メニューを開く">
+    <button type="button" class="nikoniko-hamburger" id="nikonikoMenuBtn" aria-label="メニューを開閉する" aria-expanded="false">
       <span></span>
       <span></span>
       <span></span>
