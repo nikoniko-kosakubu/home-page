@@ -49,41 +49,41 @@
   <meta name="twitter:title" content="ボランティア募集｜にこにこ工作部">
   <meta name="twitter:image" content="https://nikoniko-kosakubu.com/file/common/favicon.png">
 
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
   <div id="header-container"></div>
 
-  <header class="join-hero">
-    <div class="join-hero-inner">
+  <header class="page-hero page-hero--join">
+    <div class="page-hero-inner">
       <h1>ボランティア募集</h1>
-      <p class="join-hero-lead">
+      <p class="page-hero-lead">
         工作の楽しさと笑顔を、子どもたちと一緒につくる学生ボランティアを募集しています。
       </p>
-      <a href="#form-section" class="join-hero-action">応募フォームへ進む</a>
+      <a href="#form-section" class="page-hero-action">応募フォームへ進む</a>
     </div>
-    <svg class="join-hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <svg class="page-hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#ffffff" d="M0,36 C240,84 480,-8 720,38 C960,84 1200,4 1440,40 L1440,80 L0,80 Z"></path>
     </svg>
   </header>
 
-  <div class="join-layout">
-    <aside class="join-side-nav" aria-label="ページ内メニュー">
-      <p class="join-side-nav-title">このページの内容</p>
+  <div class="page-layout">
+    <aside class="page-side-nav" aria-label="ページ内メニュー">
+      <p class="page-side-nav-title">このページの内容</p>
       <ul>
         <li><a href="#about-section">にこにこ工作部について</a></li>
         <li><a href="#merit-section">参加する魅力</a></li>
         <li><a href="#criteria-section">採用基準・待遇</a></li>
-        <li><a href="#flow-section">応募から面接まで</a></li>
+        <li><a href="#flow-section">応募から面接までの流れ</a></li>
+        <li><a href="#form-section">応募フォーム</a></li>
       </ul>
-      <a href="#form-section" class="join-side-btn">応募フォームへ</a>
     </aside>
 
     <main>
-      <section id="about-section" class="join-section">
-        <h2 class="join-section-heading">にこにこ工作部について</h2>
-        <div class="join-about-grid">
+      <section id="about-section" class="content-section">
+        <h2 class="section-heading">にこにこ工作部について</h2>
+        <div class="split-grid">
           <div>
             <p>
               学生ボランティア団体「にこにこ工作部」は、2026年10月26日に設立された新しい団体です。身近な素材や工夫を活かした工作の場を通じて、子どもたちが自分の手でつくる面白さや達成感を味わえる活動を行っています。
@@ -92,13 +92,13 @@
               活動は月1回以上、各地区で開催しています。発足したばかりの団体なので、企画のアイデアや運営の工夫をみんなで話し合いながら形にしていける環境です。
             </p>
           </div>
-          <div>
-            <img src="https://nikoniko-kosakubu.com/file/photo/meeting/20261209001.jpg" alt="にこにこ工作部の打ち合わせの様子" class="join-photo-organic">
-            <p class="join-photo-caption">メンバーで集まって話し合う様子</p>
-          </div>
+          <figure class="photo-figure">
+            <img src="https://nikoniko-kosakubu.com/file/photo/meeting/20261209001.jpg" alt="にこにこ工作部の打ち合わせの様子" class="photo-organic">
+            <figcaption class="photo-caption">メンバーで集まって話し合う様子</figcaption>
+          </figure>
         </div>
 
-        <table class="join-meta-table">
+        <table class="meta-table">
           <tbody>
             <tr>
               <th>設立日</th>
@@ -120,12 +120,12 @@
         </table>
       </section>
 
-      <section id="merit-section" class="join-section">
-        <h2 class="join-section-heading">にこにこ工作部で活動する魅力</h2>
+      <section id="merit-section" class="content-section">
+        <h2 class="section-heading">にこにこ工作部で活動する魅力</h2>
         <p>
           工作イベントのサポートや準備に関わるなかで、普段の学校生活だけでは得られにくい経験や出会いがあります。
         </p>
-        <ul class="join-merit-list">
+        <ul class="merit-list">
           <li>
             <strong>学校の外に仲間ができる：</strong>
             大学や学年、学部の違いを越えて集まるメンバーとつながり、一緒に企画や活動をやり遂げる仲間ができます。
@@ -141,11 +141,11 @@
         </ul>
       </section>
 
-      <section id="criteria-section" class="join-section">
-        <h2 class="join-section-heading">採用基準・会費・交通費</h2>
-        <div class="join-two-col">
+      <section id="criteria-section" class="content-section">
+        <h2 class="section-heading">採用基準・会費・交通費</h2>
+        <div class="split-grid">
           <div>
-            <ul class="join-check-list">
+            <ul class="check-list">
               <li>学生であること</li>
               <li>子どもと関わってみたいと思う人</li>
               <li>日本語が話せる人</li>
@@ -153,61 +153,55 @@
               <li>積極的にイベントに参加してくれる人</li>
             </ul>
 
-            <div class="join-terms-box">
+            <div class="terms-box">
               <p><strong>会費：</strong>無料です。</p>
               <p><strong>交通費：</strong>交通費の負担制度があります。詳しい内容については面接時にご説明します。</p>
             </div>
           </div>
-          <div>
-            <img src="https://nikoniko-kosakubu.com/file/photo/meeting/20261209002.jpg" alt="ミーティングで意見を交わす様子" class="join-photo-arch">
-            <p class="join-photo-caption">イベントに向けた準備や相談の様子</p>
-          </div>
+          <figure class="photo-figure">
+            <img src="https://nikoniko-kosakubu.com/file/photo/meeting/20261209002.jpg" alt="ミーティングで意見を交わす様子" class="photo-arch">
+            <figcaption class="photo-caption">イベントに向けた準備や相談の様子</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section id="flow-section" class="join-section">
-        <h2 class="join-section-heading">応募から面接までの流れ</h2>
-        <div class="join-flow">
-          <div class="join-flow-step">
-            <span class="join-flow-label">STEP 1</span>
+      <section id="flow-section" class="content-section">
+        <h2 class="section-heading">応募から面接までの流れ</h2>
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <span class="timeline-num">1</span>
             <h3>Googleフォームから応募・必要事項を入力</h3>
-            <p>下の応募フォームボタンからアクセスし、必要事項を入力して送信してください。</p>
-          </div>
-
-          <div class="join-flow-arrow" aria-hidden="true">↓</div>
-
-          <div class="join-flow-step">
-            <span class="join-flow-label">STEP 2</span>
+            <p>応募フォームにアクセスし、お名前や連絡先などの必要事項を入力して送信してください。</p>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">2</span>
             <h3>1週間以内に採用担当からメールでご連絡</h3>
             <p>入力されたメールアドレス宛てに、1週間以内に採用担当（人事課長 五十川幸来）からメールが届きます。</p>
-          </div>
-
-          <div class="join-flow-arrow" aria-hidden="true">↓</div>
-
-          <div class="join-flow-step">
-            <span class="join-flow-label">STEP 3</span>
-            <h3>しばらく返信がない場合はLINEでご連絡することがあります</h3>
-            <p>メール送信後、しばらく経ってもご返信が確認できない場合、事前に教えていただいたLINE宛てにメッセージを送ることがあります。</p>
-          </div>
-
-          <div class="join-flow-arrow" aria-hidden="true">↓</div>
-
-          <div class="join-flow-step">
-            <span class="join-flow-label">STEP 4</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">3</span>
+            <h3>返信がない場合はLINEでご連絡することがあります</h3>
+            <p>メールをお送りしてからしばらく経ってもご返信が確認できない場合、事前に教えていただいたLINE宛てにメッセージを送ることがあります。</p>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-num">4</span>
             <h3>面接のご案内</h3>
-            <p>日程をご相談のうえ面接を行います。交通費などの詳細も面接時にご案内します。</p>
-          </div>
-        </div>
+            <p>日程をご相談のうえ面接を行います。交通費などの詳しい案内も面接の際にお伝えします。</p>
+          </li>
+        </ol>
       </section>
 
-      <section id="form-section" class="join-entry-box">
-        <h2>ボランティア応募フォーム</h2>
-        <p>
-          応募は以下のGoogleフォームから受け付けています。まずは話を聞いてみたい方もお気軽にどうぞ。
-        </p>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdbi79evYpodedQN5zoMSXRjlG-_e5Bj3xVMtIF2XS5V9cHyA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="join-submit-btn">
-          Googleフォームを開く
-        </a>
+      <section id="form-section" class="content-section">
+        <h2 class="section-heading">ボランティア応募フォーム</h2>
+        <div class="entry-area">
+          <p>
+            参加を希望される方は、以下のGoogleフォームより必要事項をお送りください。まずは活動について話を聞いてみたいという方も歓迎しています。
+          </p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdbi79evYpodedQN5zoMSXRjlG-_e5Bj3xVMtIF2XS5V9cHyA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="primary-link-btn">
+            応募フォーム（Googleフォーム）を開く
+          </a>
+          <p class="entry-note">外部サイト（Googleフォーム）が別タブで開きます。</p>
+        </div>
       </section>
     </main>
   </div>
