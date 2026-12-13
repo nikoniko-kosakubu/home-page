@@ -1,0 +1,278 @@
+<style>
+  .nikoniko-footer {
+    background-color: #fff3e6;
+    border-top: 4px solid #ff7b00;
+    color: #444444;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    margin-top: 60px;
+  }
+
+  .nikoniko-footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 20px 28px;
+  }
+
+  .nikoniko-footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-bottom: 32px;
+    border-bottom: 2px dashed #ffd1a3;
+  }
+
+  .nikoniko-footer-brand {
+    max-width: 340px;
+  }
+
+  .nikoniko-footer-brand-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .nikoniko-footer-char {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 2px solid #ff7b00;
+    padding: 4px;
+    box-sizing: border-box;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .nikoniko-footer-title img {
+    height: 42px;
+    width: auto;
+    display: block;
+  }
+
+  .nikoniko-footer-org {
+    font-size: 13px;
+    font-weight: bold;
+    color: #e66a00;
+    margin: 0 0 8px;
+  }
+
+  .nikoniko-footer-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #666666;
+    margin: 0 0 18px;
+  }
+
+  .nikoniko-footer-sns {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  .nikoniko-footer-sns a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border: 1px solid #ffd1a3;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .nikoniko-footer-sns a:hover {
+    transform: translateY(-2px);
+    border-color: #ff7b00;
+  }
+
+  .nikoniko-footer-sns img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  .nikoniko-footer-sns .footer-note-link {
+    width: auto;
+    border-radius: 20px;
+    padding: 0 14px;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #e66a00;
+  }
+
+  .nikoniko-footer-sns .footer-note-link img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .nikoniko-footer-links {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .nikoniko-footer-col h3 {
+    font-size: 14px;
+    color: #ff7b00;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #ff7b00;
+    display: inline-block;
+  }
+
+  .nikoniko-footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nikoniko-footer-col li {
+    margin-bottom: 8px;
+  }
+
+  .nikoniko-footer-col a {
+    text-decoration: none;
+    color: #444444;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .nikoniko-footer-col a:hover {
+    color: #ff7b00;
+    text-decoration: underline;
+  }
+
+  .nikoniko-footer-bottom {
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+  }
+
+  .nikoniko-policy-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nikoniko-policy-links a {
+    color: #666666;
+    text-decoration: none;
+  }
+
+  .nikoniko-policy-links a:hover {
+    color: #ff7b00;
+    text-decoration: underline;
+  }
+
+  .nikoniko-copyright {
+    color: #777777;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .nikoniko-footer-top {
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .nikoniko-footer-links {
+      gap: 32px;
+      width: 100%;
+    }
+
+    .nikoniko-footer-bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
+
+<footer class="nikoniko-footer">
+  <div class="nikoniko-footer-inner">
+    <div class="nikoniko-footer-top">
+      <div class="nikoniko-footer-brand">
+        <div class="nikoniko-footer-brand-head">
+          <img src="https://nikoniko-kosakubu.com/file/common/favicon.png" alt="にこにこ工作部 キャラクター" class="nikoniko-footer-char">
+          <div class="nikoniko-footer-title">
+            <a href="https://nikoniko-kosakubu.com/">
+              <img src="https://nikoniko-kosakubu.com/file/common/title.png" alt="学生ボランティア団体 にこにこ工作部">
+            </a>
+          </div>
+        </div>
+        <p class="nikoniko-footer-org">学生ボランティア団体 にこにこ工作部</p>
+        <p class="nikoniko-footer-desc">
+          子どもたちと一緒に「つくる楽しさ」と笑顔を広げる工作ボランティア活動を各地で行っています。
+        </p>
+        <ul class="nikoniko-footer-sns">
+          <li>
+            <a href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer" class="footer-note-link">
+              <img src="https://nikoniko-kosakubu.com/file/sns/note.png" alt="note">
+              <span>スタッフブログ</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/nikoniko_kosakubu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <img src="https://nikoniko-kosakubu.com/file/sns/instagram.png" alt="Instagram">
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/nikoniko_kosaku" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <img src="https://nikoniko-kosakubu.com/file/sns/x.png" alt="X">
+            </a>
+          </li>
+          <li>
+            <a href="https://line.me/R/ti/p/@784ixvgz?oat_content=url&ts=12032122" target="_blank" rel="noopener noreferrer" aria-label="公式LINE">
+              <img src="https://nikoniko-kosakubu.com/file/sns/line.png" alt="公式LINE">
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nikoniko-footer-links">
+        <div class="nikoniko-footer-col">
+          <h3>活動について</h3>
+          <ul>
+            <li><a href="https://nikoniko-kosakubu.com/about/">にこにこ工作部とは？</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/news/">ニュース</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/topics/">トピックス</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/area/">活動地区</a></li>
+          </ul>
+        </div>
+
+        <div class="nikoniko-footer-col">
+          <h3>参加・支援・窓口</h3>
+          <ul>
+            <li><a href="https://nikoniko-kosakubu.com/join/">ボランティア募集</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/donate/">寄付</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/sponsor/">協賛</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/contact/">お問い合わせ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="nikoniko-footer-bottom">
+      <ul class="nikoniko-policy-links">
+        <li><a href="https://nikoniko-kosakubu.com/privacy-policy/">プライバシーポリシー</a></li>
+        <li><a href="https://nikoniko-kosakubu.com/site-policy/">サイトポリシー</a></li>
+      </ul>
+      <p class="nikoniko-copyright">© 2026 学生ボランティア団体 にこにこ工作部</p>
+    </div>
+  </div>
+</footer>
