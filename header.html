@@ -36,7 +36,7 @@
   .nikoniko-sns-list {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -60,25 +60,6 @@
     height: 24px;
     object-fit: contain;
     display: block;
-  }
-
-  .nikoniko-note-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background-color: #ffffff;
-    color: #e06500;
-    border: 1px solid #e06500;
-    border-radius: 20px;
-    padding: 3px 12px;
-    font-size: 12px;
-    font-weight: bold;
-  }
-
-  .nikoniko-note-btn img {
-    width: 16px;
-    height: 16px;
-    object-fit: contain;
   }
 
   .nikoniko-main-nav {
@@ -256,17 +237,12 @@
       padding-top: 16px;
       border-top: 1px solid #e4dfd9;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 18px;
     }
 
     .nikoniko-sns-icon {
       width: 30px;
       height: 30px;
-    }
-
-    .nikoniko-note-btn {
-      padding: 6px 14px;
-      font-size: 13px;
     }
   }
 </style>
@@ -288,9 +264,8 @@
     <div class="nikoniko-nav-area" id="nikonikoNavArea">
       <ul class="nikoniko-sns-list">
         <li>
-          <a href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer" class="nikoniko-note-btn">
-            <img src="https://nikoniko-kosakubu.com/file/sns/note.png" alt="note">
-            <span>スタッフブログ</span>
+          <a href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer" aria-label="note">
+            <img src="https://nikoniko-kosakubu.com/file/sns/note.png" alt="note" class="nikoniko-sns-icon">
           </a>
         </li>
         <li>
