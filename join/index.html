@@ -119,11 +119,14 @@
     </section>
   </main>
 
+  <div id="footer-container"></div>
+
   <script>
     fetch('/header.html')
       .then(response => response.text())
       .then(data => {
         document.getElementById('header-container').innerHTML = data;
+
         const menuBtn = document.getElementById('nikonikoMenuBtn');
         const navArea = document.getElementById('nikonikoNavArea');
         if (menuBtn && navArea) {
@@ -131,6 +134,21 @@
             navArea.classList.toggle('is-open');
           });
         }
+
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nikoniko-main-nav a');
+        navLinks.forEach(link => {
+          const linkPath = new URL(link.href).pathname;
+          if (linkPath !== '/' && currentPath.startsWith(linkPath)) {
+            link.classList.add('is-active');
+          }
+        });
+      });
+
+    fetch('/footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer-container').innerHTML = data;
       });
   </script>
 
