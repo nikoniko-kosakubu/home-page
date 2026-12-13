@@ -143,6 +143,8 @@
     </article>
   </main>
 
+  <div id="footer-container"></div>
+
   <script>
     fetch('/header.html')
       .then(response => response.text())
@@ -165,6 +167,12 @@
             link.classList.add('is-active');
           }
         });
+      });
+
+    fetch('/footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer-container').innerHTML = data;
       });
   </script>
 
