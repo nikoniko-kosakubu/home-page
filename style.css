@@ -42,6 +42,7 @@ img {
   background-position: center;
   color: #ffffff;
   overflow: hidden;
+  border-bottom: none;
 }
 
 .page-hero--join {
@@ -61,7 +62,7 @@ img {
   z-index: 2;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 76px 24px 92px;
+  padding: 76px 24px 96px;
 }
 
 .page-hero h1 {
@@ -81,12 +82,15 @@ img {
 }
 
 .page-hero-wave {
-  position: relative;
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -2px;
   z-index: 2;
   display: block;
-  width: 100%;
-  height: 44px;
-  margin-top: -44px;
+  width: calc(100% + 2px);
+  height: 48px;
+  pointer-events: none;
 }
 
 .page-layout {
@@ -371,7 +375,7 @@ img {
 
 @media (max-width: 680px) {
   .page-hero-inner {
-    padding: 56px 18px 78px;
+    padding: 56px 18px 80px;
   }
 
   .split-grid {
