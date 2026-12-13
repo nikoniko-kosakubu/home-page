@@ -104,7 +104,8 @@
     transition: color 0.2s;
   }
 
-  .nikoniko-main-nav a:hover {
+  .nikoniko-main-nav a:hover,
+  .nikoniko-main-nav a.is-active {
     color: #ff7b00;
   }
 
@@ -119,7 +120,8 @@
     transition: width 0.25s;
   }
 
-  .nikoniko-main-nav a:hover::after {
+  .nikoniko-main-nav a:hover::after,
+  .nikoniko-main-nav a.is-active::after {
     width: 100%;
   }
 
@@ -130,9 +132,11 @@
     border-radius: 20px;
   }
 
-  .nikoniko-main-nav .nav-cta a:hover {
-    background-color: #e06b00;
+  .nikoniko-main-nav .nav-cta a:hover,
+  .nikoniko-main-nav .nav-cta a.is-active {
+    background-color: #cc5e00;
     color: #ffffff;
+    box-shadow: 0 0 0 2px #ffd1a3;
   }
 
   .nikoniko-main-nav .nav-cta a::after {
@@ -200,6 +204,10 @@
       display: block;
       padding: 12px 8px;
       font-size: 15px;
+    }
+
+    .nikoniko-main-nav a::after {
+      bottom: 6px;
     }
 
     .nikoniko-main-nav .nav-cta {
