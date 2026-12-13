@@ -1,1 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GWQ4700MLS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GWQ4700MLS');
+  </script>
+
+  <title>トピックス｜にこにこ工作部</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "学生ボランティア団体 にこにこ工作部",
+    "alternateName": "にこにこ工作部",
+    "url": "https://nikoniko-kosakubu.com/"
+  }
+  </script>
+
+  <meta name="application-name" content="にこにこ工作部">
+  <meta name="apple-mobile-web-app-title" content="にこにこ工作部">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <link rel="icon" href="https://nikoniko-kosakubu.com/file/common/favicon.png" type="image/png">
+  <link rel="icon" sizes="192x192" href="https://nikoniko-kosakubu.com/file/common/favicon.png" type="image/png">
+  <link rel="icon" sizes="512x512" href="https://nikoniko-kosakubu.com/file/common/favicon.png" type="image/png">
+  <link rel="shortcut icon" href="https://nikoniko-kosakubu.com/file/common/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="https://nikoniko-kosakubu.com/file/common/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://nikoniko-kosakubu.com/file/common/favicon.png">
+  <link rel="mask-icon" href="https://nikoniko-kosakubu.com/file/common/favicon.png" color="#ffffff">
+  <meta name="msapplication-TileImage" content="https://nikoniko-kosakubu.com/file/common/favicon.png">
+  <meta name="msapplication-TileColor" content="#ffffff">
+
+  <meta property="og:title" content="トピックス｜にこにこ工作部">
+  <meta property="og:site_name" content="学生ボランティア団体 にこにこ工作部">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nikoniko-kosakubu.com/topics/">
+  <meta property="og:image" content="https://nikoniko-kosakubu.com/file/common/favicon.png">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="トピックス｜にこにこ工作部">
+  <meta name="twitter:image" content="https://nikoniko-kosakubu.com/file/common/favicon.png">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      color: #333333;
+      background-color: #fffaf5;
+      line-height: 1.7;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #ff7b00 0%, #ffa040 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 48px 20px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.05em;
+    }
+
+    .page-header p {
+      margin: 10px 0 0;
+      font-size: 15px;
+      opacity: 0.95;
+    }
+
+    .main-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .topic-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+      border-left: 5px solid #ff7b00;
+    }
+
+    .topic-date {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #ff7b00;
+      background-color: #fff3e6;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .topic-card h2 {
+      margin: 4px 0 10px;
+      font-size: 20px;
+      color: #222222;
+    }
+
+    .topic-card p {
+      margin: 0;
+      color: #555555;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="header-container"></div>
+
+  <div class="page-header">
+    <h1>トピックス</h1>
+    <p>工作イベントのレポートや、日々の活動の様子をお届けします！</p>
+  </div>
+
+  <main class="main-container">
+    <article class="topic-card">
+      <span class="topic-date">2026.12.13</span>
+      <h2>冬の工作ワークショップを開催しました！</h2>
+      <p>
+        牛乳パックや身近な材料を使って、みんなでおもちゃ作りを楽しみました。完成した作品を持って笑顔で帰っていく姿がとても印象的でした。
+      </p>
+    </article>
+
+    <article class="topic-card">
+      <span class="topic-date">2026.12.01</span>
+      <h2>新しい活動拠点での準備がスタート</h2>
+      <p>
+        より多くの子どもたちに工作の楽しさを届けられるよう、メンバーみんなで材料の準備や企画を進めています。
+      </p>
+    </article>
+  </main>
+
+  <script>
+    fetch('/header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header-container').innerHTML = data;
+
+        const menuBtn = document.getElementById('nikonikoMenuBtn');
+        const navArea = document.getElementById('nikonikoNavArea');
+        if (menuBtn && navArea) {
+          menuBtn.addEventListener('click', () => {
+            navArea.classList.toggle('is-open');
+          });
+        }
+
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nikoniko-main-nav a');
+        navLinks.forEach(link => {
+          const linkPath = new URL(link.href).pathname;
+          if (linkPath !== '/' && currentPath.startsWith(linkPath)) {
+            link.classList.add('is-active');
+          }
+        });
+      });
+  </script>
+
+</body>
+</html>
