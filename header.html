@@ -121,11 +121,68 @@
     display: none;
   }
 
+  .nikoniko-sticky-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1050;
+    background-color: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #e4dfd9;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.28s ease, opacity 0.28s ease, visibility 0.28s ease;
+  }
+
+  .nikoniko-sticky-bar.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nikoniko-sticky-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nikoniko-sticky-logo img {
+    height: 34px;
+    width: auto;
+    display: block;
+  }
+
+  .nikoniko-sticky-bar .nikoniko-main-nav {
+    gap: 14px;
+  }
+
+  .nikoniko-sticky-bar .nikoniko-main-nav a {
+    font-size: 13px;
+    padding: 5px 3px;
+  }
+
+  .nikoniko-sticky-bar .nikoniko-main-nav .nav-cta a,
+  .nikoniko-sticky-bar .nikoniko-main-nav .nav-cta a.is-active {
+    padding: 6px 13px;
+    font-size: 13px;
+  }
+
   .nikoniko-hamburger {
     display: none;
   }
 
   @media (max-width: 1024px) {
+    .nikoniko-sticky-bar {
+      display: none;
+    }
+
     .nikoniko-logo img {
       height: 40px;
     }
@@ -302,3 +359,23 @@
     </div>
   </div>
 </header>
+
+<div class="nikoniko-sticky-bar" id="nikonikoStickyBar">
+  <div class="nikoniko-sticky-inner">
+    <a href="https://nikoniko-kosakubu.com/" class="nikoniko-sticky-logo">
+      <img src="https://nikoniko-kosakubu.com/file/common/title.png" alt="学生ボランティア団体 にこにこ工作部">
+    </a>
+    <nav>
+      <ul class="nikoniko-main-nav">
+        <li><a href="https://nikoniko-kosakubu.com/about/">にこにこ工作部とは？</a></li>
+        <li><a href="https://nikoniko-kosakubu.com/news/">ニュース</a></li>
+        <li><a href="https://nikoniko-kosakubu.com/topics/">トピックス</a></li>
+        <li><a href="https://nikoniko-kosakubu.com/area/">活動地区</a></li>
+        <li><a href="https://nikoniko-kosakubu.com/donate/">寄付</a></li>
+        <li><a href="https://nikoniko-kosakubu.com/sponsor/">協賛</a></li>
+        <li><a href="https://nikoniko-kosakubu.com/contact/">お問い合わせ</a></li>
+        <li class="nav-cta"><a href="https://nikoniko-kosakubu.com/join/">ボランティア募集</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
