@@ -217,6 +217,7 @@
 
         const menuBtn = document.getElementById('nikonikoMenuBtn');
         const navArea = document.getElementById('nikonikoNavArea');
+        const stickyBar = document.getElementById('nikonikoStickyBar');
 
         function closeMenu() {
           if (menuBtn && navArea) {
@@ -241,13 +242,23 @@
           document.addEventListener('click', () => {
             closeMenu();
           });
-
-          window.addEventListener('scroll', () => {
-            if (navArea.classList.contains('is-open')) {
-              closeMenu();
-            }
-          }, { passive: true });
         }
+
+        function handleHeaderScroll() {
+          if (navArea && navArea.classList.contains('is-open')) {
+            closeMenu();
+          }
+          if (stickyBar) {
+            if (window.scrollY > 140) {
+              stickyBar.classList.add('is-visible');
+            } else {
+              stickyBar.classList.remove('is-visible');
+            }
+          }
+        }
+
+        window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+        handleHeaderScroll();
 
         const currentPath = window.location.pathname;
         const navLinks = document.querySelectorAll('.nikoniko-main-nav a');
@@ -263,6 +274,24 @@
       .then(response => response.text())
       .then(data => {
         document.getElementById('footer-container').innerHTML = data;
+
+        const pageTopBtn = document.getElementById('nikonikoPageTopBtn');
+        if (pageTopBtn) {
+          function togglePageTop() {
+            if (window.scrollY > 260) {
+              pageTopBtn.classList.add('is-visible');
+            } else {
+              pageTopBtn.classList.remove('is-visible');
+            }
+          }
+
+          window.addEventListener('scroll', togglePageTop, { passive: true });
+          togglePageTop();
+
+          pageTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
       });
   </script>
 
