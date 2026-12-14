@@ -1,34 +1,50 @@
 <style>
-  .nikoniko-footer-wrap {
-    position: relative;
-    margin-top: 72px;
-    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-  }
-
-  .nikoniko-pagetop-wrap {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 24px;
-    display: flex;
-    justify-content: flex-end;
+  @keyframes nikonikoFloat {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
   }
 
   .nikoniko-pagetop {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 950;
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     background: transparent;
     border: none;
-    padding: 0 8px 6px;
+    padding: 6px;
     cursor: pointer;
     color: #e06500;
     text-decoration: none;
-    transition: transform 0.25s ease;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .nikoniko-pagetop:hover {
-    transform: translateY(-4px);
+  .nikoniko-pagetop.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nikoniko-pagetop-bob {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: nikonikoFloat 2.8s ease-in-out infinite;
+    transition: transform 0.2s ease;
+  }
+
+  .nikoniko-pagetop:hover .nikoniko-pagetop-bob {
+    transform: scale(1.06);
   }
 
   .nikoniko-pagetop-arrow {
@@ -47,12 +63,15 @@
     height: 54px;
     object-fit: contain;
     display: block;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
   }
 
   .nikoniko-footer {
     background-color: #f7f5f2;
     border-top: 2px solid #e06500;
     color: #22252a;
+    margin-top: 64px;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
   }
 
   .nikoniko-footer-inner {
@@ -224,6 +243,11 @@
       align-items: flex-start;
     }
 
+    .nikoniko-pagetop {
+      right: 14px;
+      bottom: 14px;
+    }
+
     .nikoniko-pagetop img {
       width: 48px;
       height: 48px;
@@ -231,88 +255,86 @@
   }
 </style>
 
-<div class="nikoniko-footer-wrap">
-  <div class="nikoniko-pagetop-wrap">
-    <button type="button" class="nikoniko-pagetop" id="nikonikoPageTopBtn" aria-label="ページの先頭へ戻る">
-      <svg class="nikoniko-pagetop-arrow" viewBox="0 0 24 24" aria-hidden="true">
-        <polyline points="6 15 12 9 18 15"></polyline>
-      </svg>
-      <img src="https://nikoniko-kosakubu.com/file/common/favicon.png" alt="ページの先頭へ戻る">
-    </button>
-  </div>
+<button type="button" class="nikoniko-pagetop" id="nikonikoPageTopBtn" aria-label="ページの先頭へ戻る">
+  <span class="nikoniko-pagetop-bob">
+    <svg class="nikoniko-pagetop-arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <polyline points="6 15 12 9 18 15"></polyline>
+    </svg>
+    <img src="https://nikoniko-kosakubu.com/file/common/favicon.png" alt="ページの先頭へ戻る">
+  </span>
+</button>
 
-  <footer class="nikoniko-footer">
-    <div class="nikoniko-footer-inner">
-      <div class="nikoniko-footer-grid">
-        <div class="nikoniko-footer-info">
-          <div class="nikoniko-footer-brand">
-            <img src="https://nikoniko-kosakubu.com/file/common/favicon.png" alt="にこにこ工作部 アイコン" class="nikoniko-footer-char">
-            <a href="https://nikoniko-kosakubu.com/">
-              <img src="https://nikoniko-kosakubu.com/file/common/title.png" alt="学生ボランティア団体 にこにこ工作部" class="nikoniko-footer-title-img">
+<footer class="nikoniko-footer">
+  <div class="nikoniko-footer-inner">
+    <div class="nikoniko-footer-grid">
+      <div class="nikoniko-footer-info">
+        <div class="nikoniko-footer-brand">
+          <img src="https://nikoniko-kosakubu.com/file/common/favicon.png" alt="にこにこ工作部 アイコン" class="nikoniko-footer-char">
+          <a href="https://nikoniko-kosakubu.com/">
+            <img src="https://nikoniko-kosakubu.com/file/common/title.png" alt="学生ボランティア団体 にこにこ工作部" class="nikoniko-footer-title-img">
+          </a>
+        </div>
+        <p class="nikoniko-footer-org">学生ボランティア団体 にこにこ工作部</p>
+        <p class="nikoniko-footer-note">
+          工作を通じた活動やイベントのお知らせ、日々の様子を発信しています。
+        </p>
+        <ul class="nikoniko-footer-sns">
+          <li>
+            <a href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer">
+              <img src="https://nikoniko-kosakubu.com/file/sns/note.png" alt="note">
+              <span>note</span>
             </a>
-          </div>
-          <p class="nikoniko-footer-org">学生ボランティア団体 にこにこ工作部</p>
-          <p class="nikoniko-footer-note">
-            工作を通じた活動やイベントのお知らせ、日々の様子を発信しています。
-          </p>
-          <ul class="nikoniko-footer-sns">
-            <li>
-              <a href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer">
-                <img src="https://nikoniko-kosakubu.com/file/sns/note.png" alt="note">
-                <span>note</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/nikoniko_kosakubu/" target="_blank" rel="noopener noreferrer">
-                <img src="https://nikoniko-kosakubu.com/file/sns/instagram.png" alt="Instagram">
-                <span>Instagram</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/nikoniko_kosaku" target="_blank" rel="noopener noreferrer">
-                <img src="https://nikoniko-kosakubu.com/file/sns/x.png" alt="X">
-                <span>X</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://line.me/R/ti/p/@784ixvgz?oat_content=url&ts=12032122" target="_blank" rel="noopener noreferrer">
-                <img src="https://nikoniko-kosakubu.com/file/sns/line.png" alt="公式LINE">
-                <span>公式LINE</span>
-              </a>
-            </li>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/nikoniko_kosakubu/" target="_blank" rel="noopener noreferrer">
+              <img src="https://nikoniko-kosakubu.com/file/sns/instagram.png" alt="Instagram">
+              <span>Instagram</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/nikoniko_kosaku" target="_blank" rel="noopener noreferrer">
+              <img src="https://nikoniko-kosakubu.com/file/sns/x.png" alt="X">
+              <span>X</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://line.me/R/ti/p/@784ixvgz?oat_content=url&ts=12032122" target="_blank" rel="noopener noreferrer">
+              <img src="https://nikoniko-kosakubu.com/file/sns/line.png" alt="公式LINE">
+              <span>公式LINE</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nikoniko-footer-navs">
+        <div class="nikoniko-footer-col">
+          <h2>団体・活動</h2>
+          <ul>
+            <li><a href="https://nikoniko-kosakubu.com/about/">にこにこ工作部とは？</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/news/">ニュース</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/topics/">トピックス</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/area/">活動地区</a></li>
           </ul>
         </div>
 
-        <div class="nikoniko-footer-navs">
-          <div class="nikoniko-footer-col">
-            <h2>団体・活動</h2>
-            <ul>
-              <li><a href="https://nikoniko-kosakubu.com/about/">にこにこ工作部とは？</a></li>
-              <li><a href="https://nikoniko-kosakubu.com/news/">ニュース</a></li>
-              <li><a href="https://nikoniko-kosakubu.com/topics/">トピックス</a></li>
-              <li><a href="https://nikoniko-kosakubu.com/area/">活動地区</a></li>
-            </ul>
-          </div>
-
-          <div class="nikoniko-footer-col">
-            <h2>参加・支援</h2>
-            <ul>
-              <li><a href="https://nikoniko-kosakubu.com/join/">ボランティア募集</a></li>
-              <li><a href="https://nikoniko-kosakubu.com/donate/">寄付</a></li>
-              <li><a href="https://nikoniko-kosakubu.com/sponsor/">協賛</a></li>
-              <li><a href="https://nikoniko-kosakubu.com/contact/">お問い合わせ</a></li>
-            </ul>
-          </div>
+        <div class="nikoniko-footer-col">
+          <h2>参加・支援</h2>
+          <ul>
+            <li><a href="https://nikoniko-kosakubu.com/join/">ボランティア募集</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/donate/">寄付</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/sponsor/">協賛</a></li>
+            <li><a href="https://nikoniko-kosakubu.com/contact/">お問い合わせ</a></li>
+          </ul>
         </div>
       </div>
-
-      <div class="nikoniko-footer-bottom">
-        <ul class="nikoniko-policy-list">
-          <li><a href="https://nikoniko-kosakubu.com/privacy-policy/">プライバシーポリシー</a></li>
-          <li><a href="https://nikoniko-kosakubu.com/site-policy/">サイトポリシー</a></li>
-        </ul>
-        <p>© 2026 学生ボランティア団体 にこにこ工作部</p>
-      </div>
     </div>
-  </footer>
-</div>
+
+    <div class="nikoniko-footer-bottom">
+      <ul class="nikoniko-policy-list">
+        <li><a href="https://nikoniko-kosakubu.com/privacy-policy/">プライバシーポリシー</a></li>
+        <li><a href="https://nikoniko-kosakubu.com/site-policy/">サイトポリシー</a></li>
+      </ul>
+      <p>© 2026 学生ボランティア団体 にこにこ工作部</p>
+    </div>
+  </div>
+</footer>
