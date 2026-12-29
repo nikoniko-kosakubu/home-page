@@ -102,11 +102,6 @@
       </form>
     </div>
 
-    <div class="news-status" id="newsStatus">
-      <span id="newsCountText"></span>
-      <button type="button" class="news-reset-link" id="newsResetBtn" hidden>もとに戻す</button>
-    </div>
-
     <ul class="news-list" id="newsList">
       <li class="news-item" data-category="akashi">
         <a href="/news/26/1216001/" class="news-item-link">
@@ -243,9 +238,6 @@
     const newsEmpty = document.getElementById('newsEmpty');
     const searchForm = document.getElementById('newsSearchForm');
     const searchInput = document.getElementById('newsSearchInput');
-    const countText = document.getElementById('newsCountText');
-    const resetBtn = document.getElementById('newsResetBtn');
-    const statusArea = document.getElementById('newsStatus');
 
     let currentCategory = 'all';
 
@@ -278,15 +270,6 @@
         newsList.hidden = false;
         newsEmpty.hidden = true;
       }
-
-      const isFiltered = currentCategory !== 'all' || Boolean(keyword);
-      if (isFiltered) {
-        statusArea.hidden = false;
-        countText.textContent = visibleCount + '件表示しています';
-        resetBtn.hidden = false;
-      } else {
-        statusArea.hidden = true;
-      }
     }
 
     filterButtons.forEach(button => {
@@ -307,19 +290,6 @@
     });
 
     searchInput.addEventListener('input', applyFilters);
-
-    resetBtn.addEventListener('click', () => {
-      currentCategory = 'all';
-      searchInput.value = '';
-      filterButtons.forEach(btn => {
-        const isAll = btn.dataset.category === 'all';
-        btn.classList.toggle('is-active', isAll);
-        btn.setAttribute('aria-pressed', String(isAll));
-      });
-      applyFilters();
-    });
-
-    applyFilters();
   </script>
 
 </body>
