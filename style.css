@@ -141,8 +141,8 @@ img {
 }
 
 .content-section {
-  padding-bottom: 36px;
-  margin-bottom: 52px;
+  padding-bottom: 44px;
+  margin-bottom: 44px;
   border-bottom: none;
 }
 
@@ -229,8 +229,8 @@ img {
 }
 
 .interview-feature {
-  margin-top: 28px;
-  padding-top: 0;
+  margin-top: 32px;
+  padding-top: 24px;
   border-top: none;
 }
 
@@ -296,9 +296,13 @@ img {
 .check-list li {
   position: relative;
   padding: 8px 0 8px 24px;
-  border-bottom: none;
+  border-bottom: 1px dashed var(--border-line);
   font-weight: 700;
   line-height: 1.6;
+}
+
+.check-list li:last-child {
+  border-bottom: none;
 }
 
 .check-list li::before {
