@@ -8,251 +8,192 @@
   <link rel="icon" href="https://nikoniko-kosakubu.com/file/common/favicon.png" type="image/png">
   <style>
     :root {
-      --bg-page: #f7f5f2;
-      --bg-card: #ffffff;
-      --ink-main: #22252a;
-      --ink-sub: #525862;
-      --brand-orange: #e06500;
-      --brand-orange-soft: #fff6ee;
-      --border-line: #e4dfd9;
+      --bg: #ffffff;
+      --surface: #f8f7f5;
+      --ink: #1a1a1c;
+      --muted: #55575c;
+      --line: #d8d5cf;
+      --accent: #c95800;
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
-      padding: 28px 16px;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      padding: 48px 20px 72px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
       font-size: 16px;
-      line-height: 1.8;
-      color: var(--ink-main);
-      background-color: var(--bg-page);
+      line-height: 1.75;
     }
 
-    .notice-card {
-      width: 100%;
+    .wrap {
       max-width: 680px;
-      background-color: var(--bg-card);
-      border-top: 5px solid var(--brand-orange);
-      border-radius: 10px;
-      padding: 40px 36px;
-      box-shadow: 0 10px 30px rgba(34, 37, 42, 0.06);
+      margin: 0 auto;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
+    .kicker {
+      margin: 0 0 8px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--brand-orange);
-      background-color: var(--brand-orange-soft);
-      border-radius: 999px;
-      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+      color: var(--accent);
     }
 
     h1 {
-      margin: 0 0 18px;
-      font-size: clamp(22px, 3.6vw, 28px);
-      line-height: 1.4;
+      margin: 0 0 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--ink);
+      font-size: clamp(24px, 4vw, 30px);
+      line-height: 1.35;
       font-weight: 700;
-      color: var(--ink-main);
     }
 
     p {
       margin: 0 0 16px;
-      color: var(--ink-main);
     }
 
-    .note-box {
-      margin: 22px 0;
-      padding: 16px 18px;
-      background-color: var(--bg-page);
-      border-left: 3px solid var(--brand-orange);
-      border-radius: 0 6px 6px 0;
+    .status {
+      margin: 24px 0 32px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border-left: 4px solid var(--ink);
       font-size: 15px;
-      color: var(--ink-sub);
     }
 
-    .note-box strong {
-      color: var(--ink-main);
+    .status p:last-child {
+      margin-bottom: 0;
     }
 
-    .promo-box {
-      margin-top: 28px;
+    section {
+      margin-top: 32px;
       padding-top: 24px;
-      border-top: 1px solid var(--border-line);
+      border-top: 1px solid var(--line);
     }
 
-    .promo-title {
-      margin: 0 0 8px;
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .note-link {
+      display: inline-block;
+      margin: 6px 0 14px;
+      color: var(--accent);
       font-size: 17px;
       font-weight: 700;
-      color: var(--ink-main);
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
-    .promo-lead {
-      margin: 0 0 16px;
-      font-size: 15px;
-      color: var(--ink-sub);
+    .note-link:hover,
+    .note-link:focus-visible {
+      color: #9e4400;
     }
 
-    .note-cta {
-      display: inline-block;
-      padding: 11px 22px;
-      background-color: var(--brand-orange);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 6px;
-      margin-bottom: 18px;
-    }
-
-    .note-cta:hover,
-    .note-cta:focus-visible {
-      background-color: #c25600;
-    }
-
-    .sns-links {
+    .sns {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px 18px;
       list-style: none;
       margin: 0;
       padding: 0;
-    }
-
-    .sns-links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
       font-size: 14px;
-      font-weight: 700;
-      color: var(--ink-main);
-      text-decoration: none;
-      background-color: var(--bg-page);
-      border: 1px solid var(--border-line);
-      border-radius: 999px;
     }
 
-    .sns-links a:hover,
-    .sns-links a:focus-visible {
-      border-color: var(--brand-orange);
-      color: var(--brand-orange);
+    .sns a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .sns-links img {
-      width: 20px;
-      height: 20px;
-      object-fit: contain;
-      display: block;
+    .sns a:hover,
+    .sns a:focus-visible {
+      color: var(--accent);
     }
 
-    .contact-box {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-line);
-      font-size: 15px;
-    }
-
-    .contact-box a {
-      color: var(--brand-orange);
+    .mail {
+      color: var(--ink);
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    .signature {
-      margin-top: 24px;
+    .sign {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
       font-size: 15px;
-      color: var(--ink-sub);
+      color: var(--muted);
     }
 
-    .signature strong {
+    .sign strong {
       display: block;
-      color: var(--ink-main);
+      margin-top: 4px;
+      color: var(--ink);
       font-size: 16px;
-      margin-top: 2px;
     }
 
     @media (max-width: 600px) {
       body {
-        padding: 16px 12px;
+        padding: 32px 16px 56px;
       }
 
-      .notice-card {
-        padding: 28px 20px;
+      .status {
+        padding: 14px 16px;
       }
     }
   </style>
 </head>
 <body>
-  <main class="notice-card" aria-labelledby="notice-heading">
-    <span class="badge">メンテナンス・一時停止のお知らせ</span>
-    <h1 id="notice-heading">現在、ホームページを一時停止しています</h1>
+  <main class="wrap">
+    <p class="kicker">お知らせ</p>
+    <h1>PHPの対応のため、ホームページを一時停止しています</h1>
 
     <p>
-      学生ボランティア団体 にこにこ工作部のホームページは、PHPに関する確認・調整のため一時的に公開を停止しています。ご不便をおかけして申し訳ありません。
+      にこにこ工作部のホームページは、PHPまわりの確認と整理のため、いま公開を止めています。見に来てくれたのにすみません。
     </p>
 
-    <div class="note-box">
-      <strong>ご安心ください：</strong>
-      今回の停止は環境や動作の確認・調整を目的としたもので、情報流出や重大な脆弱性などが確認されたわけではありません。
+    <div class="status">
+      <p>
+        情報流出や、重大な脆弱性が見つかったわけではありません。動かす環境や処理の都合で一度落としているだけです。
+      </p>
     </div>
 
-    <div class="promo-box">
-      <h2 class="promo-title">活動の様子はnoteやSNSでチェックできます！</h2>
-      <p class="promo-lead">
-        ホームページが止まっている間も、工作イベントの裏側やメンバーの想いはnoteで発信しています。ぜひnoteをのぞいてみてください！
+    <section aria-labelledby="note-heading">
+      <h2 id="note-heading">活動の様子はnoteに書いています</h2>
+      <p>
+        ホームページが止まっているあいだも、工作の記録やメンバーの話はnoteに残しています。よければそっちを見てください。
       </p>
-      <a class="note-cta" href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer">
+      <a class="note-link" href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer">
         noteで活動記事を見る
       </a>
-
-      <ul class="sns-links" aria-label="公式SNSリンク">
-        <li>
-          <a href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer">
-            <img src="https://nikoniko-kosakubu.com/file/sns/note.png" alt="">
-            <span>note</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.instagram.com/nikoniko_kosakubu/" target="_blank" rel="noopener noreferrer">
-            <img src="https://nikoniko-kosakubu.com/file/sns/instagram.png" alt="">
-            <span>Instagram</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://x.com/nikoniko_kosaku" target="_blank" rel="noopener noreferrer">
-            <img src="https://nikoniko-kosakubu.com/file/sns/x.png" alt="">
-            <span>X</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://line.me/R/ti/p/@784ixvgz?oat_content=url&ts=12032122" target="_blank" rel="noopener noreferrer">
-            <img src="https://nikoniko-kosakubu.com/file/sns/line.png" alt="">
-            <span>公式LINE</span>
-          </a>
-        </li>
+      <ul class="sns" aria-label="SNSリンク">
+        <li><a href="https://www.instagram.com/nikoniko_kosakubu/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://x.com/nikoniko_kosaku" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a href="https://line.me/R/ti/p/@784ixvgz?oat_content=url&ts=12032122" target="_blank" rel="noopener noreferrer">公式LINE</a></li>
       </ul>
-    </div>
+    </section>
 
-    <div class="contact-box">
-      お問い合わせはメールにてご連絡ください。<br>
-      <a href="mailto:info@nikoniko-kosakubu.com">info@nikoniko-kosakubu.com</a>
-    </div>
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">連絡先</h2>
+      <p>
+        急ぎの用件や確認したいことがあれば、メールでお願いします。<br>
+        <a class="mail" href="mailto:info@nikoniko-kosakubu.com">info@nikoniko-kosakubu.com</a>
+      </p>
+    </section>
 
-    <p class="signature">
-      ご迷惑をおかけし、大変申し訳ございません。
+    <p class="sign">
+      すんません。再開したらまたお知らせします。
       <strong>代表・ホームページ担当 本谷 元</strong>
     </p>
   </main>
