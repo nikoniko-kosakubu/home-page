@@ -813,3 +813,82 @@ img {
     height: 280px;
   }
 }
+.page-hero--about {
+  background-image: url("https://nikoniko-kosakubu.com/file/photo/event/20261223002.jpg");
+}
+
+.about-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.about-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.about-link {
+  color: var(--brand-orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-link:hover,
+.about-link:focus-visible {
+  color: var(--brand-orange-hover);
+}
+
+.about-note {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--ink-sub);
+}
+
+.about-org-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 24px;
+}
+
+.about-org-list li {
+  margin-bottom: 6px;
+  break-inside: avoid;
+}
+
+.about-message-box {
+  background-color: var(--bg-soft);
+  padding: 28px;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--brand-orange);
+}
+
+.about-message-box p:first-child {
+  margin-top: 0;
+}
+
+.about-message-sign {
+  margin: 24px 0 0;
+  text-align: right;
+  font-weight: 700;
+}
+
+@media (max-width: 680px) {
+  .about-org-list {
+    columns: 1;
+  }
+
+  .about-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .about-message-box {
+    padding: 20px;
+  }
+}
