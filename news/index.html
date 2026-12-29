@@ -59,7 +59,8 @@
     <div class="page-hero-inner">
       <h1>ニュース</h1>
       <p class="page-hero-lead">
-        イベントのお知らせや活動に関する最新情報をお届けします。
+        イベントのお知らせや活動に関する<br>
+        最新情報をお届けします。
       </p>
     </div>
     <svg class="page-hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
@@ -70,8 +71,8 @@
   <main class="news-page-main">
     <nav class="breadcrumb" aria-label="パンくずリスト">
       <ol>
-        <li><span class="breadcrumb-dot" aria-hidden="true"></span><a href="/">TOP</a></li>
-        <li aria-current="page">NEWS</li>
+        <li><a href="/">ホーム</a></li>
+        <li aria-current="page">ニュース</li>
       </ol>
     </nav>
 
@@ -89,11 +90,11 @@
           type="search"
           id="newsSearchInput"
           class="news-search-input"
-          placeholder="記事を検索する"
-          aria-label="記事を検索する"
+          placeholder="キーワード検索"
+          aria-label="キーワード検索"
         >
         <button type="submit" class="news-search-btn" aria-label="検索する">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
           </svg>
@@ -101,11 +102,9 @@
       </form>
     </div>
 
-    <h2 class="news-result-heading" id="newsResultHeading" hidden></h2>
-
-    <div class="news-status">
+    <div class="news-status" id="newsStatus">
       <span id="newsCountText"></span>
-      <button type="button" class="news-reset-link" id="newsResetBtn" hidden>条件をリセット</button>
+      <button type="button" class="news-reset-link" id="newsResetBtn" hidden>もとに戻す</button>
     </div>
 
     <ul class="news-list" id="newsList">
@@ -147,7 +146,7 @@
     </ul>
 
     <div class="news-empty" id="newsEmpty" hidden>
-      検索に一致する記事はありませんでした。
+      該当する記事が見つかりませんでした。
     </div>
   </main>
 
@@ -244,9 +243,9 @@
     const newsEmpty = document.getElementById('newsEmpty');
     const searchForm = document.getElementById('newsSearchForm');
     const searchInput = document.getElementById('newsSearchInput');
-    const resultHeading = document.getElementById('newsResultHeading');
     const countText = document.getElementById('newsCountText');
     const resetBtn = document.getElementById('newsResetBtn');
+    const statusArea = document.getElementById('newsStatus');
 
     let currentCategory = 'all';
 
@@ -272,13 +271,6 @@
         }
       });
 
-      if (keyword) {
-        resultHeading.textContent = '「' + keyword + '」の検索結果';
-        resultHeading.hidden = false;
-      } else {
-        resultHeading.hidden = true;
-      }
-
       if (visibleCount === 0) {
         newsList.hidden = true;
         newsEmpty.hidden = false;
@@ -287,8 +279,14 @@
         newsEmpty.hidden = true;
       }
 
-      countText.textContent = visibleCount + '件';
-      resetBtn.hidden = currentCategory === 'all' && !keyword;
+      const isFiltered = currentCategory !== 'all' || Boolean(keyword);
+      if (isFiltered) {
+        statusArea.hidden = false;
+        countText.textContent = visibleCount + '件表示しています';
+        resetBtn.hidden = false;
+      } else {
+        statusArea.hidden = true;
+      }
     }
 
     filterButtons.forEach(button => {
