@@ -70,35 +70,38 @@
   <main class="news-page-main">
     <nav class="breadcrumb" aria-label="パンくずリスト">
       <ol>
-        <li><a href="/">TOP</a></li>
+        <li>
+          <span class="breadcrumb-dot" aria-hidden="true">●</span>
+          <a href="/">TOP</a>
+        </li>
         <li aria-current="page">NEWS</li>
       </ol>
     </nav>
 
-    <div class="news-toolbar">
+    <div class="news-controls">
+      <div class="news-filter-list" role="group" aria-label="トピックで絞り込む">
+        <button type="button" class="news-filter-btn cat-all is-active" data-category="all" aria-pressed="true">すべて</button>
+        <button type="button" class="news-filter-btn cat-akashi" data-category="akashi" aria-pressed="false">明石地区</button>
+        <button type="button" class="news-filter-btn cat-kobe" data-category="kobe" aria-pressed="false">神戸地区</button>
+        <button type="button" class="news-filter-btn cat-amagasaki" data-category="amagasaki" aria-pressed="false">尼崎地区</button>
+        <button type="button" class="news-filter-btn cat-other" data-category="other" aria-pressed="false">その他</button>
+      </div>
+
       <form class="news-search-form" id="newsSearchForm" role="search">
         <input
           type="search"
           id="newsSearchInput"
           class="news-search-input"
-          placeholder="記事内の検索"
-          aria-label="記事内の検索"
+          placeholder="記事を検索する"
+          aria-label="記事を検索する"
         >
         <button type="submit" class="news-search-btn" aria-label="検索する">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
           </svg>
         </button>
       </form>
-    </div>
-
-    <div class="news-filter-list" role="group" aria-label="トピックで絞り込む">
-      <button type="button" class="news-filter-btn cat-all is-active" data-category="all" aria-pressed="true">すべて</button>
-      <button type="button" class="news-filter-btn cat-akashi" data-category="akashi" aria-pressed="false">明石地区</button>
-      <button type="button" class="news-filter-btn cat-kobe" data-category="kobe" aria-pressed="false">神戸地区</button>
-      <button type="button" class="news-filter-btn cat-amagasaki" data-category="amagasaki" aria-pressed="false">尼崎地区</button>
-      <button type="button" class="news-filter-btn cat-other" data-category="other" aria-pressed="false">その他</button>
     </div>
 
     <h2 class="news-result-heading" id="newsResultHeading" hidden></h2>
@@ -111,36 +114,36 @@
     <ul class="news-list" id="newsList">
       <li class="news-item" data-category="akashi">
         <a href="/news/26/1216001/" class="news-item-link">
-          <span class="news-badge cat-akashi">明石地区</span>
           <time class="news-date" datetime="2026-12-16">2026.12.16</time>
+          <span class="news-badge cat-akashi">明石地区</span>
           <span class="news-title">クリスマスリースをつくろう！（イベントのお知らせ）</span>
         </a>
       </li>
       <li class="news-item" data-category="kobe">
         <a href="/news/26/1209001/" class="news-item-link">
-          <span class="news-badge cat-kobe">神戸地区</span>
           <time class="news-date" datetime="2026-12-09">2026.12.09</time>
+          <span class="news-badge cat-kobe">神戸地区</span>
           <span class="news-title">クリスマスリースをつくろう！（イベントのお知らせ）</span>
         </a>
       </li>
       <li class="news-item" data-category="other">
         <a href="/news/26/1201001/" class="news-item-link">
-          <span class="news-badge cat-other">その他</span>
           <time class="news-date" datetime="2026-12-01">2026.12.01</time>
+          <span class="news-badge cat-other">その他</span>
           <span class="news-title">第1回全体会議（総会）のお知らせ</span>
         </a>
       </li>
       <li class="news-item" data-category="other">
         <a href="/news/26/1103001/" class="news-item-link">
-          <span class="news-badge cat-other">その他</span>
           <time class="news-date" datetime="2026-11-03">2026.11.03</time>
+          <span class="news-badge cat-other">その他</span>
           <span class="news-title">ボランティアを募集します！</span>
         </a>
       </li>
       <li class="news-item" data-category="other">
         <a href="/news/26/1026001/" class="news-item-link">
-          <span class="news-badge cat-other">その他</span>
           <time class="news-date" datetime="2026-10-26">2026.10.26</time>
+          <span class="news-badge cat-other">その他</span>
           <span class="news-title">ホームページを開設しました！</span>
         </a>
       </li>
