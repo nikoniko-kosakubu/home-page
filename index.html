@@ -1,62 +1,260 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ホームページ一時停止のお知らせ｜にこにこ工作部</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="https://nikoniko-kosakubu.com/file/common/favicon.png" type="image/png">
+  <style>
+    :root {
+      --bg-page: #f7f5f2;
+      --bg-card: #ffffff;
+      --ink-main: #22252a;
+      --ink-sub: #525862;
+      --brand-orange: #e06500;
+      --brand-orange-soft: #fff6ee;
+      --border-line: #e4dfd9;
+    }
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GWQ4700MLS"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-GWQ4700MLS');
-  </script>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-  <!-- サイトタイトル -->
-  <title>学生ボランティア団体 にこにこ工作部</title>
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--ink-main);
+      background-color: var(--bg-page);
+    }
 
-  <!-- Googleに伝えるサイト名 -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "学生ボランティア団体 にこにこ工作部",
-    "alternateName": "にこにこ工作部",
-    "url": "https://nikoniko-kosakubu.com/"
-  }
-  </script>
+    .notice-card {
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--bg-card);
+      border-top: 5px solid var(--brand-orange);
+      border-radius: 10px;
+      padding: 40px 36px;
+      box-shadow: 0 10px 30px rgba(34, 37, 42, 0.06);
+    }
 
-  <!-- アプリ名 -->
-  <meta name="application-name" content="にこにこ工作部">
-  <meta name="apple-mobile-web-app-title" content="にこにこ工作部">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-orange);
+      background-color: var(--brand-orange-soft);
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
 
-  <!-- アイコン -->
-  <link rel="icon" href="file/icon.png" type="image/png">
-  <link rel="icon" sizes="192x192" href="file/icon.png" type="image/png">
-  <link rel="icon" sizes="512x512" href="file/icon.png" type="image/png">
-  <link rel="shortcut icon" href="file/icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="file/icon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="file/icon.png">
-  <link rel="mask-icon" href="file/icon.png" color="#ffffff">
-  <meta name="msapplication-TileImage" content="file/icon.png">
-  <meta name="msapplication-TileColor" content="#ffffff">
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(22px, 3.6vw, 28px);
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
 
-  <!-- SNS・検索結果用情報 -->
-  <meta property="og:title" content="学生ボランティア団体 にこにこ工作部">
-  <meta property="og:site_name" content="学生ボランティア団体 にこにこ工作部">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="file/icon.png">
+    p {
+      margin: 0 0 16px;
+      color: var(--ink-main);
+    }
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="学生ボランティア団体 にこにこ工作部">
-  <meta name="twitter:image" content="file/icon.png">
+    .note-box {
+      margin: 22px 0;
+      padding: 16px 18px;
+      background-color: var(--bg-page);
+      border-left: 3px solid var(--brand-orange);
+      border-radius: 0 6px 6px 0;
+      font-size: 15px;
+      color: var(--ink-sub);
+    }
 
+    .note-box strong {
+      color: var(--ink-main);
+    }
+
+    .promo-box {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-line);
+    }
+
+    .promo-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .promo-lead {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--ink-sub);
+    }
+
+    .note-cta {
+      display: inline-block;
+      padding: 11px 22px;
+      background-color: var(--brand-orange);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    .note-cta:hover,
+    .note-cta:focus-visible {
+      background-color: #c25600;
+    }
+
+    .sns-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sns-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-main);
+      text-decoration: none;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-line);
+      border-radius: 999px;
+    }
+
+    .sns-links a:hover,
+    .sns-links a:focus-visible {
+      border-color: var(--brand-orange);
+      color: var(--brand-orange);
+    }
+
+    .sns-links img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .contact-box {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-line);
+      font-size: 15px;
+    }
+
+    .contact-box a {
+      color: var(--brand-orange);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .signature {
+      margin-top: 24px;
+      font-size: 15px;
+      color: var(--ink-sub);
+    }
+
+    .signature strong {
+      display: block;
+      color: var(--ink-main);
+      font-size: 16px;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .notice-card {
+        padding: 28px 20px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <p>学生ボランティア団体 にこにこ工作部</p>
+  <main class="notice-card" aria-labelledby="notice-heading">
+    <span class="badge">メンテナンス・一時停止のお知らせ</span>
+    <h1 id="notice-heading">現在、ホームページを一時停止しています</h1>
+
+    <p>
+      学生ボランティア団体 にこにこ工作部のホームページは、PHPに関する確認・調整のため一時的に公開を停止しています。ご不便をおかけして申し訳ありません。
+    </p>
+
+    <div class="note-box">
+      <strong>ご安心ください：</strong>
+      今回の停止は環境や動作の確認・調整を目的としたもので、情報流出や重大な脆弱性などが確認されたわけではありません。
+    </div>
+
+    <div class="promo-box">
+      <h2 class="promo-title">活動の様子はnoteやSNSでチェックできます！</h2>
+      <p class="promo-lead">
+        ホームページが止まっている間も、工作イベントの裏側やメンバーの想いはnoteで発信しています。ぜひnoteをのぞいてみてください！
+      </p>
+      <a class="note-cta" href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer">
+        noteで活動記事を見る
+      </a>
+
+      <ul class="sns-links" aria-label="公式SNSリンク">
+        <li>
+          <a href="https://note.com/nikonikokosakubu" target="_blank" rel="noopener noreferrer">
+            <img src="https://nikoniko-kosakubu.com/file/sns/note.png" alt="">
+            <span>note</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/nikoniko_kosakubu/" target="_blank" rel="noopener noreferrer">
+            <img src="https://nikoniko-kosakubu.com/file/sns/instagram.png" alt="">
+            <span>Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/nikoniko_kosaku" target="_blank" rel="noopener noreferrer">
+            <img src="https://nikoniko-kosakubu.com/file/sns/x.png" alt="">
+            <span>X</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://line.me/R/ti/p/@784ixvgz?oat_content=url&ts=12032122" target="_blank" rel="noopener noreferrer">
+            <img src="https://nikoniko-kosakubu.com/file/sns/line.png" alt="">
+            <span>公式LINE</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="contact-box">
+      お問い合わせはメールにてご連絡ください。<br>
+      <a href="mailto:info@nikoniko-kosakubu.com">info@nikoniko-kosakubu.com</a>
+    </div>
+
+    <p class="signature">
+      ご迷惑をおかけし、大変申し訳ございません。
+      <strong>代表・ホームページ担当 本谷 元</strong>
+    </p>
+  </main>
 </body>
 </html>
