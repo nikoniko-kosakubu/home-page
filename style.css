@@ -936,6 +936,10 @@ img {
     gap: 16px;
   }
 
+  .organic-grid .organic-item:first-child {
+    display: none;
+  }
+
   .organic-offset {
     margin-top: 0;
   }
