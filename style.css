@@ -82,7 +82,7 @@ img {
 }
 
 .page-hero-wave {
-  position: absolute;
+  position: relative;
   left: -1px;
   right: -1px;
   bottom: -2px;
@@ -105,7 +105,7 @@ img {
 
 .page-side-nav {
   position: sticky;
-  top: 28px;
+  top: 76px;
   border-left: 3px solid var(--brand-orange);
   padding-left: 16px;
 }
@@ -166,16 +166,13 @@ img {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
   gap: 28px;
-  align-items: start;
+  align-items: center;
 }
 
 .photo-figure {
   margin: 0 auto;
   width: 100%;
   max-width: 340px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
 .photo-organic {
@@ -185,15 +182,6 @@ img {
   border-radius: 58% 42% 48% 52% / 50% 45% 55% 50%;
   border: 3px solid #f2b880;
   display: block;
-}
-
-.photo-caption {
-  margin: 10px 0 0;
-  width: 100%;
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink-sub);
 }
 
 .meta-table {
@@ -238,6 +226,63 @@ img {
   font-weight: 700;
   color: var(--brand-orange);
   margin-bottom: 2px;
+}
+
+.interview-box {
+  margin-top: 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-soft);
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.interview-box:hover {
+  border-color: var(--brand-orange);
+  background-color: #fffaf5;
+}
+
+.interview-link {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--ink-main);
+}
+
+.interview-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+  border: 1px solid var(--border-line);
+}
+
+.interview-body {
+  min-width: 0;
+}
+
+.interview-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--brand-orange);
+  line-height: 1.4;
+}
+
+.interview-link:hover .interview-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.interview-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-sub);
 }
 
 .check-list {
@@ -384,6 +429,11 @@ img {
 
   .split-grid > .photo-figure {
     order: -1;
+  }
+
+  .interview-link {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .meta-table th {
