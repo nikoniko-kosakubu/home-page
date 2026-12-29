@@ -1,1 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GWQ4700MLS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GWQ4700MLS');
+  </script>
+
+  <title>ニュース｜にこにこ工作部</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "学生ボランティア団体 にこにこ工作部",
+    "alternateName": "にこにこ工作部",
+    "url": "https://nikoniko-kosakubu.com/"
+  }
+  </script>
+
+  <meta name="application-name" content="にこにこ工作部">
+  <meta name="apple-mobile-web-app-title" content="にこにこ工作部">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <link rel="icon" href="https://nikoniko-kosakubu.com/file/common/favicon.png" type="image/png">
+  <link rel="icon" sizes="192x192" href="https://nikoniko-kosakubu.com/file/common/favicon.png" type="image/png">
+  <link rel="icon" sizes="512x512" href="https://nikoniko-kosakubu.com/file/common/favicon.png" type="image/png">
+  <link rel="shortcut icon" href="https://nikoniko-kosakubu.com/file/common/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="https://nikoniko-kosakubu.com/file/common/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://nikoniko-kosakubu.com/file/common/favicon.png">
+  <link rel="mask-icon" href="https://nikoniko-kosakubu.com/file/common/favicon.png" color="#ffffff">
+  <meta name="msapplication-TileImage" content="https://nikoniko-kosakubu.com/file/common/favicon.png">
+  <meta name="msapplication-TileColor" content="#ffffff">
+
+  <meta property="og:title" content="ニュース｜にこにこ工作部">
+  <meta property="og:site_name" content="学生ボランティア団体 にこにこ工作部">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nikoniko-kosakubu.com/news/">
+  <meta property="og:image" content="https://nikoniko-kosakubu.com/file/common/favicon.png">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ニュース｜にこにこ工作部">
+  <meta name="twitter:image" content="https://nikoniko-kosakubu.com/file/common/favicon.png">
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div id="header-container"></div>
+
+  <header class="page-hero page-hero--news">
+    <div class="page-hero-inner">
+      <h1>ニュース</h1>
+      <p class="page-hero-lead">
+        イベントのお知らせや活動に関する最新情報をお届けします。
+      </p>
+    </div>
+    <svg class="page-hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#ffffff" d="M0,36 C240,84 480,-8 720,38 C960,84 1200,4 1440,40 L1440,82 L0,82 Z"></path>
+    </svg>
+  </header>
+
+  <main class="news-page-main">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/">TOP</a></li>
+        <li aria-current="page">NEWS</li>
+      </ol>
+    </nav>
+
+    <div class="news-toolbar">
+      <form class="news-search-form" id="newsSearchForm" role="search">
+        <input
+          type="search"
+          id="newsSearchInput"
+          class="news-search-input"
+          placeholder="記事内の検索"
+          aria-label="記事内の検索"
+        >
+        <button type="submit" class="news-search-btn" aria-label="検索する">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="news-filter-list" role="group" aria-label="トピックで絞り込む">
+      <button type="button" class="news-filter-btn cat-all is-active" data-category="all" aria-pressed="true">すべて</button>
+      <button type="button" class="news-filter-btn cat-akashi" data-category="akashi" aria-pressed="false">明石地区</button>
+      <button type="button" class="news-filter-btn cat-kobe" data-category="kobe" aria-pressed="false">神戸地区</button>
+      <button type="button" class="news-filter-btn cat-amagasaki" data-category="amagasaki" aria-pressed="false">尼崎地区</button>
+      <button type="button" class="news-filter-btn cat-other" data-category="other" aria-pressed="false">その他</button>
+    </div>
+
+    <h2 class="news-result-heading" id="newsResultHeading" hidden></h2>
+
+    <div class="news-status">
+      <span id="newsCountText"></span>
+      <button type="button" class="news-reset-link" id="newsResetBtn" hidden>条件をリセット</button>
+    </div>
+
+    <ul class="news-list" id="newsList">
+      <li class="news-item" data-category="akashi">
+        <a href="/news/26/1216001/" class="news-item-link">
+          <span class="news-badge cat-akashi">明石地区</span>
+          <time class="news-date" datetime="2026-12-16">2026.12.16</time>
+          <span class="news-title">クリスマスリースをつくろう！（イベントのお知らせ）</span>
+        </a>
+      </li>
+      <li class="news-item" data-category="kobe">
+        <a href="/news/26/1209001/" class="news-item-link">
+          <span class="news-badge cat-kobe">神戸地区</span>
+          <time class="news-date" datetime="2026-12-09">2026.12.09</time>
+          <span class="news-title">クリスマスリースをつくろう！（イベントのお知らせ）</span>
+        </a>
+      </li>
+      <li class="news-item" data-category="other">
+        <a href="/news/26/1201001/" class="news-item-link">
+          <span class="news-badge cat-other">その他</span>
+          <time class="news-date" datetime="2026-12-01">2026.12.01</time>
+          <span class="news-title">第1回全体会議（総会）のお知らせ</span>
+        </a>
+      </li>
+      <li class="news-item" data-category="other">
+        <a href="/news/26/1103001/" class="news-item-link">
+          <span class="news-badge cat-other">その他</span>
+          <time class="news-date" datetime="2026-11-03">2026.11.03</time>
+          <span class="news-title">ボランティアを募集します！</span>
+        </a>
+      </li>
+      <li class="news-item" data-category="other">
+        <a href="/news/26/1026001/" class="news-item-link">
+          <span class="news-badge cat-other">その他</span>
+          <time class="news-date" datetime="2026-10-26">2026.10.26</time>
+          <span class="news-title">ホームページを開設しました！</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="news-empty" id="newsEmpty" hidden>
+      検索に一致する記事はありませんでした。
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script>
+    fetch('/header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header-container').innerHTML = data;
+
+        const menuBtn = document.getElementById('nikonikoMenuBtn');
+        const navArea = document.getElementById('nikonikoNavArea');
+        const stickyBar = document.getElementById('nikonikoStickyBar');
+
+        function closeMenu() {
+          if (menuBtn && navArea) {
+            menuBtn.classList.remove('is-open');
+            navArea.classList.remove('is-open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+
+        if (menuBtn && navArea) {
+          menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = navArea.classList.toggle('is-open');
+            menuBtn.classList.toggle('is-open', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+          });
+
+          navArea.addEventListener('click', (e) => {
+            e.stopPropagation();
+          });
+
+          document.addEventListener('click', () => {
+            closeMenu();
+          });
+        }
+
+        function handleHeaderScroll() {
+          if (navArea && navArea.classList.contains('is-open')) {
+            closeMenu();
+          }
+          if (stickyBar) {
+            if (window.scrollY > 140) {
+              stickyBar.classList.add('is-visible');
+            } else {
+              stickyBar.classList.remove('is-visible');
+            }
+          }
+        }
+
+        window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+        handleHeaderScroll();
+
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nikoniko-main-nav a');
+        navLinks.forEach(link => {
+          const linkPath = new URL(link.href).pathname;
+          if (linkPath !== '/' && currentPath.startsWith(linkPath)) {
+            link.classList.add('is-active');
+          }
+        });
+      });
+
+    fetch('/footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer-container').innerHTML = data;
+
+        const pageTopBtn = document.getElementById('nikonikoPageTopBtn');
+        if (pageTopBtn) {
+          function togglePageTop() {
+            if (window.scrollY > 260) {
+              pageTopBtn.classList.add('is-visible');
+            } else {
+              pageTopBtn.classList.remove('is-visible');
+            }
+          }
+
+          window.addEventListener('scroll', togglePageTop, { passive: true });
+          togglePageTop();
+
+          pageTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+      });
+
+    const filterButtons = document.querySelectorAll('.news-filter-btn');
+    const newsItems = document.querySelectorAll('.news-item');
+    const newsList = document.getElementById('newsList');
+    const newsEmpty = document.getElementById('newsEmpty');
+    const searchForm = document.getElementById('newsSearchForm');
+    const searchInput = document.getElementById('newsSearchInput');
+    const resultHeading = document.getElementById('newsResultHeading');
+    const countText = document.getElementById('newsCountText');
+    const resetBtn = document.getElementById('newsResetBtn');
+
+    let currentCategory = 'all';
+
+    function applyFilters() {
+      const keyword = searchInput.value.trim();
+      const lowerKeyword = keyword.toLowerCase();
+      let visibleCount = 0;
+
+      newsItems.forEach(item => {
+        const itemCategory = item.dataset.category;
+        const titleText = item.querySelector('.news-title').textContent.toLowerCase();
+        const badgeText = item.querySelector('.news-badge').textContent.toLowerCase();
+        const dateText = item.querySelector('.news-date').textContent.toLowerCase();
+
+        const matchesCategory = currentCategory === 'all' || itemCategory === currentCategory;
+        const matchesKeyword = !lowerKeyword || titleText.includes(lowerKeyword) || badgeText.includes(lowerKeyword) || dateText.includes(lowerKeyword);
+
+        if (matchesCategory && matchesKeyword) {
+          item.hidden = false;
+          visibleCount += 1;
+        } else {
+          item.hidden = true;
+        }
+      });
+
+      if (keyword) {
+        resultHeading.textContent = '「' + keyword + '」の検索結果一覧';
+        resultHeading.hidden = false;
+      } else {
+        resultHeading.hidden = true;
+      }
+
+      if (visibleCount === 0) {
+        newsList.hidden = true;
+        newsEmpty.hidden = false;
+      } else {
+        newsList.hidden = false;
+        newsEmpty.hidden = true;
+      }
+
+      countText.textContent = visibleCount + '件のお知らせ';
+      resetBtn.hidden = currentCategory === 'all' && !keyword;
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        currentCategory = button.dataset.category;
+        filterButtons.forEach(btn => {
+          const isActive = btn === button;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        });
+        applyFilters();
+      });
+    });
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyFilters();
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    resetBtn.addEventListener('click', () => {
+      currentCategory = 'all';
+      searchInput.value = '';
+      filterButtons.forEach(btn => {
+        const isAll = btn.dataset.category === 'all';
+        btn.classList.toggle('is-active', isAll);
+        btn.setAttribute('aria-pressed', String(isAll));
+      });
+      applyFilters();
+    });
+
+    applyFilters();
+  </script>
+
+</body>
+</html>
