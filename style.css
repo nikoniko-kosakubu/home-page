@@ -153,9 +153,9 @@ img {
 }
 
 .section-heading {
-  margin: 0 0 18px;
-  padding-bottom: 0;
-  border-bottom: none;
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-strong);
   font-size: 23px;
   line-height: 1.4;
   font-weight: 700;
